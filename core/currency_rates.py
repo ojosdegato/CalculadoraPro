@@ -38,7 +38,7 @@ class CurrencyRateProvider:
         fetcher: Callable[[], dict[str, object]] | None = None,
     ) -> None:
         self._catalog = catalog or self._load_catalog()
-        self._cache_path = cache_path or (Path.home() / ".tuxigma" / "currency_rates_cache.json")
+        self._cache_path = cache_path or (Path.home() / ".calculadora-tuxigma" / "currency_rates_cache.json")
         self._fetcher = fetcher or self._fetch_live_payload
         bundled_payload = self._load_rates_payload()
         cached_payload = self._load_cached_payload()

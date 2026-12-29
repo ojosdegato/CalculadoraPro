@@ -12,13 +12,15 @@ def import_previous_data() -> None:
     if settings.contains("migration/imported"):
         return
 
-    previous = QSettings("CalculadoraPro", "CalculadoraQT6")
-    for key in previous.allKeys():
-        if key.startswith(("ui/", "scientific/")) and not settings.contains(key):
-            settings.setValue(key, previous.value(key))
+    for previous in (QSettings("Tuxigma", "Tuxigma"), QSettings("CalculadoraPro", "CalculadoraQT6")):
+        for key in previous.allKeys():
+            if key.startswith(("ui/", "scientific/")) and not settings.contains(key):
+                settings.setValue(key, previous.value(key))
 
-    source = Path.home() / ".calculadorapro" / "currency_rates_cache.json"
-    target = Path.home() / ".tuxigma" / source.name
+    target = Path.home() / ".calculadora-tuxigma" / "currency_rates_cache.json"
+    source = Path.home() / ".tuxigma" / target.name
+    if not source.is_file():
+        source = Path.home() / ".calculadorapro" / target.name
     try:
         if source.is_file() and not target.exists():
             data = source.read_bytes()

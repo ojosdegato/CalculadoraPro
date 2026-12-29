@@ -1,12 +1,12 @@
-<img src="app/assets/tuxigma.png" width="104" alt="Pingüino con calculadora">
+<img src="app/assets/calculadora-tuxigma.png" width="104" alt="Pingüino con calculadora">
 
-# Tuxigma
+# Calculadora Tuxigma
 
 Calculadora de escritorio para operaciones cotidianas, cálculo científico, representación de funciones, operaciones con enteros y aritmética de fechas. Incluye doce conversores de magnitudes y uno de divisas. La interfaz está construida con **Python y PySide6 (Qt 6)** y reúne las herramientas en una ventana con menú lateral.
 
 | Proyecto | Detalle |
 | --- | --- |
-| Paquete y versión | `tuxigma` · `0.1.0` |
+| Paquete y versión | `calculadora-tuxigma` · `0.1.0` |
 | Intérprete | Python 3.14 o posterior |
 | Interfaz | PySide6 ≥ 6.8.0 · Qt Widgets |
 | Idiomas | Español e inglés |
@@ -157,19 +157,19 @@ La conversión usa `importe / tipo_origen × tipo_destino`. La consulta descarga
 
 ## Datos locales
 
-Al iniciar Tuxigma por primera vez, la aplicación copia las preferencias y la caché de divisas de la versión anterior si están disponibles. Conserva los archivos originales y respeta los datos existentes de Tuxigma.
+Al iniciar Calculadora Tuxigma por primera vez, la aplicación copia las preferencias y la caché de divisas de la versión anterior si están disponibles. Conserva los archivos originales y respeta los datos existentes de Calculadora Tuxigma.
 
 | Datos | Ubicación y duración |
 | --- | --- |
 | Idioma, tema claro, oscuro o del sistema y opacidad del menú | `QSettings`, claves `ui/language`, `ui/theme` y `ui/drawer_opacity_preset`. Persisten entre sesiones. |
 | Modo angular y cifras significativas | `scientific/angle_mode` y `scientific/precision` en el mismo almacén. Valores iniciales de RAD y 12 cifras. |
-| Última tabla de divisas guardada | `~/.tuxigma/currency_rates_cache.json`, dentro del directorio personal. |
+| Última tabla de divisas guardada | `~/.calculadora-tuxigma/currency_rates_cache.json`, dentro del directorio personal. |
 | Memoria, último resultado e historiales | En memoria durante la sesión. Los motores estándar y científico registran por separado expresión, resultado y fecha y hora. |
 
 Qt determina la ubicación de las preferencias según el sistema operativo. Para consultarla desde el entorno virtual, ejecuta lo siguiente.
 
 ```bash
-python -c "from PySide6.QtCore import QSettings; print(QSettings('Tuxigma', 'Tuxigma').fileName())"
+python -c "from PySide6.QtCore import QSettings; print(QSettings('Calculadora Tuxigma', 'Calculadora Tuxigma').fileName())"
 ```
 
 ## Arquitectura
@@ -258,7 +258,7 @@ XDG_CONFIG_HOME="$(mktemp -d)" QT_QPA_PLATFORM=offscreen python -m pytest -q
 
 ### Empaquetado
 
-La construcción utiliza `setuptools>=77` y `wheel`. El paquete incluye el icono de Tuxigma y los dos archivos JSON de divisas. Tras instalarlo, puedes abrir la aplicación con el comando `tuxigma` desde cualquier carpeta con el entorno virtual activo.
+La construcción utiliza `setuptools>=77` y `wheel`. El paquete incluye el icono de Calculadora Tuxigma y los dos archivos JSON de divisas. Tras instalarlo, puedes abrir la aplicación con el comando `calculadora-tuxigma` desde cualquier carpeta con el entorno virtual activo.
 
 Para generar una rueda instalable en `dist/`, ejecuta `python -m pip wheel --no-deps . -w dist`.
 
@@ -277,4 +277,4 @@ Para generar una rueda instalable en `dist/`, ejecuta `python -m pip wheel --no-
 
 **Javier Cachón Garrido** · [contacto@javiercachon.es](mailto:contacto@javiercachon.es)
 
-Tuxigma se publica bajo la Licencia Pública General de GNU, versión 3 o posterior. El texto se encuentra en [LICENSE](LICENSE).
+Calculadora Tuxigma se publica bajo la Licencia Pública General de GNU, versión 3 o posterior. El texto se encuentra en [LICENSE](LICENSE).
