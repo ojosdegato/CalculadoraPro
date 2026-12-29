@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tuxigma"
+version = "0.1.0"
+description = "Tuxigma, calculadora de escritorio con Python y PySide6"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "GPL-3.0-or-later"
+authors = [{ name = "Javier Cachón Garrido", email = "contacto@javiercachon.es" }]
+dependencies = [
+  "PySide6>=6.8.0",
+]
+
+[project.gui-scripts]
+tuxigma = "app.application:run"
+
+[tool.setuptools.package-data]
+app = ["assets/*.png"]
+core = ["data/*.json"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "core*", "ui*"]
